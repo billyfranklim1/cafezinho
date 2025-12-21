@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b4706a160e6757657f229cac612d9a78",
+    "content-hash": "07585cd7957b0e74df95d32347caa5b7",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -64,10 +64,16 @@
         {
             "name": "billyfranklim/abacatepay-laravel-sdk",
             "version": "dev-main",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/billyfranklim1/abacatepay-laravel-sdk.git",
+                "reference": "0640d80d2f396f19ac476d7c22a033ab7cec6341"
+            },
             "dist": {
-                "type": "path",
-                "url": "../abacate-pay-laravel",
-                "reference": "2e6881870c7bb3d370e2e95bbc658257fed94f5e"
+                "type": "zip",
+                "url": "https://api.github.com/repos/billyfranklim1/abacatepay-laravel-sdk/zipball/0640d80d2f396f19ac476d7c22a033ab7cec6341",
+                "reference": "0640d80d2f396f19ac476d7c22a033ab7cec6341",
+                "shasum": ""
             },
             "require": {
                 "guzzlehttp/guzzle": "^7.9",
@@ -88,6 +94,7 @@
                 "phpstan/phpstan-phpunit": "^2.0",
                 "spatie/laravel-ray": "^1.35"
             },
+            "default-branch": true,
             "type": "library",
             "extra": {
                 "laravel": {
@@ -151,10 +158,17 @@
                 "pix",
                 "sdk"
             ],
-            "transport-options": {
-                "symlink": true,
-                "relative": true
-            }
+            "support": {
+                "source": "https://github.com/billyfranklim1/abacatepay-laravel-sdk/tree/main",
+                "issues": "https://github.com/billyfranklim1/abacatepay-laravel-sdk/issues"
+            },
+            "funding": [
+                {
+                    "type": "github",
+                    "url": "https://github.com/:vendor_name"
+                }
+            ],
+            "time": "2025-12-21T04:09:59+00:00"
         },
         {
             "name": "brick/math",
