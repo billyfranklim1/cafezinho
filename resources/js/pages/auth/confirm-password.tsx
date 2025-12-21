@@ -1,30 +1,37 @@
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import AuthLayout from '@/layouts/auth-layout';
+import PublicLayout from '@/layouts/public-layout';
 import { store } from '@/routes/password/confirm';
 import { Form, Head } from '@inertiajs/react';
 
 export default function ConfirmPassword() {
     return (
-        <AuthLayout
-            title="Confirm your password"
-            description="This is a secure area of the application. Please confirm your password before continuing."
-        >
-            <Head title="Confirm password" />
+        <PublicLayout title="Confirmar senha">
+            <Head title="Confirmar senha" />
+            <div className="flex min-h-[calc(100vh-200px)] items-center justify-center p-4">
+                <Card className="w-full max-w-md">
+                    <CardHeader className="text-center">
+                        <CardTitle className="text-2xl">Confirmar sua senha</CardTitle>
+                        <CardDescription>
+                            Esta é uma área segura da aplicação. Por favor, confirme sua senha antes de continuar.
+                        </CardDescription>
+                    </CardHeader>
+                    <CardContent>
 
             <Form {...store.form()} resetOnSuccess={['password']}>
                 {({ processing, errors }) => (
                     <div className="space-y-6">
                         <div className="grid gap-2">
-                            <Label htmlFor="password">Password</Label>
+                            <Label htmlFor="password">Senha</Label>
                             <Input
                                 id="password"
                                 type="password"
                                 name="password"
-                                placeholder="Password"
+                                placeholder="Senha"
                                 autoComplete="current-password"
                                 autoFocus
                             />
@@ -39,12 +46,15 @@ export default function ConfirmPassword() {
                                 data-test="confirm-password-button"
                             >
                                 {processing && <Spinner />}
-                                Confirm password
+                                Confirmar senha
                             </Button>
                         </div>
                     </div>
                 )}
             </Form>
-        </AuthLayout>
+                    </CardContent>
+                </Card>
+            </div>
+        </PublicLayout>
     );
 }

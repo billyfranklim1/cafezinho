@@ -7,7 +7,8 @@ import {
     InputOTPSlot,
 } from '@/components/ui/input-otp';
 import { OTP_MAX_LENGTH } from '@/hooks/use-two-factor-auth';
-import AuthLayout from '@/layouts/auth-layout';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import PublicLayout from '@/layouts/public-layout';
 import { store } from '@/routes/two-factor/login';
 import { Form, Head } from '@inertiajs/react';
 import { REGEXP_ONLY_DIGITS } from 'input-otp';
@@ -24,18 +25,18 @@ export default function TwoFactorChallenge() {
     }>(() => {
         if (showRecoveryInput) {
             return {
-                title: 'Recovery Code',
+                title: 'Código de Recuperação',
                 description:
-                    'Please confirm access to your account by entering one of your emergency recovery codes.',
-                toggleText: 'login using an authentication code',
+                    'Confirme o acesso à sua conta inserindo um dos seus códigos de recuperação de emergência.',
+                toggleText: 'entrar usando um código de autenticação',
             };
         }
 
         return {
-            title: 'Authentication Code',
+            title: 'Código de Autenticação',
             description:
-                'Enter the authentication code provided by your authenticator application.',
-            toggleText: 'login using a recovery code',
+                'Digite o código de autenticação fornecido pelo seu aplicativo autenticador.',
+            toggleText: 'entrar usando um código de recuperação',
         };
     }, [showRecoveryInput]);
 
@@ -46,11 +47,17 @@ export default function TwoFactorChallenge() {
     };
 
     return (
-        <AuthLayout
-            title={authConfigContent.title}
-            description={authConfigContent.description}
-        >
-            <Head title="Two-Factor Authentication" />
+        <PublicLayout title={authConfigContent.title}>
+            <Head title="Autenticação de Dois Fatores" />
+            <div className="flex min-h-[calc(100vh-200px)] items-center justify-center p-4">
+                <Card className="w-full max-w-md">
+                    <CardHeader className="text-center">
+                        <CardTitle className="text-2xl">{authConfigContent.title}</CardTitle>
+                        <CardDescription>
+                            {authConfigContent.description}
+                        </CardDescription>
+                    </CardHeader>
+                    <CardContent>
 
             <div className="space-y-6">
                 <Form
@@ -66,7 +73,7 @@ export default function TwoFactorChallenge() {
                                     <Input
                                         name="recovery_code"
                                         type="text"
-                                        placeholder="Enter recovery code"
+                                        placeholder="Digite o código de recuperação"
                                         autoFocus={showRecoveryInput}
                                         required
                                     />
@@ -107,11 +114,11 @@ export default function TwoFactorChallenge() {
                                 className="w-full"
                                 disabled={processing}
                             >
-                                Continue
+                                Continuar
                             </Button>
 
                             <div className="text-center text-sm text-muted-foreground">
-                                <span>or you can </span>
+                                <span>ou você pode </span>
                                 <button
                                     type="button"
                                     className="cursor-pointer text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500"
@@ -125,7 +132,9 @@ export default function TwoFactorChallenge() {
                         </>
                     )}
                 </Form>
+                    </CardContent>
+                </Card>
             </div>
-        </AuthLayout>
+        </PublicLayout>
     );
 }
