@@ -10,6 +10,7 @@
     "license": "MIT",
     "require": {
         "php": "^8.2",
+        "billyfranklim/abacatepay-laravel-sdk": "@dev",
         "inertiajs/inertia-laravel": "^2.0",
         "laravel/fortify": "^1.30",
         "laravel/framework": "^12.0",
@@ -83,9 +84,15 @@
             "dont-discover": []
         }
     },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../abacate-pay-laravel"
+        }
+    ],
     "config": {
-        "optimize-autoloader": true,
-        "preferred-install": "dist",
+        "optimize-autoloader": false,
+        "preferred-install": "source",
         "sort-packages": true,
         "allow-plugins": {
             "pestphp/pest-plugin": true,

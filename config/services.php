@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'abacatepay' => [
+        'token' => env('ABACATEPAY_TOKEN'),
+    ],
+
 ];
