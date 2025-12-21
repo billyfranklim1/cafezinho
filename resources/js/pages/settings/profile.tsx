@@ -70,23 +70,83 @@ export default function Profile({
                                 </div>
 
                                 <div className="grid gap-2">
-                                    <Label htmlFor="email">Email address</Label>
-
+                                    <Label htmlFor="email">Email</Label>
                                     <Input
                                         id="email"
                                         type="email"
-                                        className="mt-1 block w-full"
+                                        className="mt-1 block w-full bg-muted"
                                         defaultValue={auth.user.email}
-                                        name="email"
-                                        required
-                                        autoComplete="username"
-                                        placeholder="Email address"
+                                        disabled
+                                        readOnly
+                                    />
+                                    <p className="text-xs text-muted-foreground">
+                                        O email não pode ser alterado
+                                    </p>
+                                </div>
+
+                                <div className="grid gap-2">
+                                    <Label htmlFor="bio">Bio</Label>
+
+                                    <textarea
+                                        id="bio"
+                                        name="bio"
+                                        className="mt-1 block w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-xs transition-[color,box-shadow] outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
+                                        defaultValue={auth.user.bio || ''}
+                                        rows={4}
+                                        maxLength={500}
+                                        placeholder="Conte um pouco sobre você..."
                                     />
 
                                     <InputError
                                         className="mt-2"
-                                        message={errors.email}
+                                        message={errors.bio}
                                     />
+                                    <p className="text-xs text-muted-foreground">
+                                        {(auth.user.bio?.length || 0)}/500 caracteres
+                                    </p>
+                                </div>
+
+                                <div className="grid gap-2">
+                                    <Label htmlFor="avatar">Avatar</Label>
+
+                                    <Input
+                                        id="avatar"
+                                        type="file"
+                                        name="avatar"
+                                        accept="image/jpeg,image/png,image/webp"
+                                        className="mt-1 block w-full"
+                                    />
+
+                                    <InputError
+                                        className="mt-2"
+                                        message={errors.avatar}
+                                    />
+                                    <p className="text-xs text-muted-foreground">
+                                        Máximo 2MB. Formatos: JPG, PNG, WebP
+                                    </p>
+                                </div>
+
+                                <div className="grid gap-2">
+                                    <Label htmlFor="thank_you_message">Mensagem de Agradecimento</Label>
+                                    <textarea
+                                        id="thank_you_message"
+                                        name="thank_you_message"
+                                        className="mt-1 block w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-xs transition-[color,box-shadow] outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
+                                        defaultValue={auth.user.thank_you_message || ''}
+                                        rows={4}
+                                        maxLength={500}
+                                        placeholder="Mensagem personalizada que será exibida após uma doação bem-sucedida..."
+                                    />
+                                    <InputError
+                                        className="mt-2"
+                                        message={errors.thank_you_message}
+                                    />
+                                    <p className="text-xs text-muted-foreground">
+                                        {(auth.user.thank_you_message?.length || 0)}/500 caracteres
+                                    </p>
+                                    <p className="text-xs text-muted-foreground">
+                                        Esta mensagem será exibida para os doadores após o pagamento confirmado.
+                                    </p>
                                 </div>
 
                                 {mustVerifyEmail &&
