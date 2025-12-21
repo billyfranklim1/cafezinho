@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "460da41116fbcd1662be6489469c4a3c",
+    "content-hash": "b4706a160e6757657f229cac612d9a78",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -67,7 +67,7 @@
             "dist": {
                 "type": "path",
                 "url": "../abacate-pay-laravel",
-                "reference": "f97dd857263a37fdc68de801a95fcdcde712733b"
+                "reference": "2e6881870c7bb3d370e2e95bbc658257fed94f5e"
             },
             "require": {
                 "guzzlehttp/guzzle": "^7.9",
@@ -152,6 +152,7 @@
                 "sdk"
             ],
             "transport-options": {
+                "symlink": true,
                 "relative": true
             }
         },

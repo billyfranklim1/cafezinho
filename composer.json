@@ -87,7 +87,10 @@
     "repositories": [
         {
             "type": "path",
-            "url": "../abacate-pay-laravel"
+            "url": "../abacate-pay-laravel",
+            "options": {
+                "symlink": true
+            }
         }
     ],
     "config": {
