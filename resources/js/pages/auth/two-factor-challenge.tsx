@@ -132,6 +132,7 @@ export default function TwoFactorChallenge() {
                         </>
                     )}
                 </Form>
+            </div>
                     </CardContent>
                 </Card>
             </div>
