@@ -70,9 +70,11 @@ export default function ForgotPassword({ status }: { status?: string }) {
                     <span>Ou,</span>
                     <TextLink href={login()}>voltar para entrar</TextLink>
                 </div>
+            </div>
                     </CardContent>
                 </Card>
             </div>
         </PublicLayout>
     );
 }
+
