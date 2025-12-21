@@ -86,11 +86,8 @@
     },
     "repositories": [
         {
-            "type": "path",
-            "url": "../abacate-pay-laravel",
-            "options": {
-                "symlink": true
-            }
+            "type": "vcs",
+            "url": "https://github.com/billyfranklim1/abacatepay-laravel-sdk.git"
         }
     ],
     "config": {
