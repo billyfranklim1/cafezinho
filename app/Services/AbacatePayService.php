@@ -21,7 +21,11 @@ class AbacatePayService
 
     public function __construct()
     {
-        $token = config('services.abacatepay.token', env('ABACATEPAY_TOKEN'));
+        $token = config('abacatepay.token', env('ABACATEPAY_TOKEN'));
+
+        if (empty($token)) {
+            throw new ConfigurationException('ABACATEPAY_TOKEN não configurado. Verifique o arquivo .env ou config/abacatepay.php');
+        }
 
         $this->client = new AbacatePay($token);
     }
